@@ -1,0 +1,108 @@
+<section class="auth-wrapper">
+  <mat-card class="auth-card">
+    <div class="hero-pane">
+      <div class="overlay">
+        <h1>Crea tu cuenta de proveedor o cliente</h1>
+        <p>
+          Presenta tus casos de uso, conecta con empresas y gestiona tus proyectos de Inteligencia
+          Artificial desde un solo lugar.
+        </p>
+        <div class="highlights">
+          <mat-chip-listbox>
+            <mat-chip-option selected>Casos de uso verificables</mat-chip-option>
+            <mat-chip-option selected>Stack tecnológico transparente</mat-chip-option>
+            <mat-chip-option selected>Evalúa proveedores con métricas reales</mat-chip-option>
+          </mat-chip-listbox>
+        </div>
+      </div>
+    </div>
+    <div class="form-pane">
+      <header>
+        <h2>Regístrate y accede a la plataforma</h2>
+        <p>Completa tus datos para crear la cuenta y verifica tu correo electrónico.</p>
+      </header>
+
+      <form [formGroup]="registerForm" (ngSubmit)="submit()" class="auth-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre completo</mat-label>
+          <input matInput formControlName="fullName" placeholder="Ana García" />
+          <mat-error *ngIf="registerForm.controls.fullName.hasError('required')">
+            El nombre es obligatorio.
+          </mat-error>
+          <mat-error *ngIf="registerForm.controls.fullName.hasError('minlength')">
+            Debe tener al menos 3 caracteres.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Correo corporativo</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="ana@tuempresa.com" />
+          <mat-error *ngIf="registerForm.controls.email.hasError('required')">
+            El correo es obligatorio.
+          </mat-error>
+          <mat-error *ngIf="registerForm.controls.email.hasError('email')">
+            Introduce un correo válido.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Crea una contraseña segura</mat-label>
+          <input
+            matInput
+            formControlName="password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="**********"
+          />
+          <mat-error *ngIf="registerForm.controls.password.hasError('required')">
+            La contraseña es obligatoria.
+          </mat-error>
+          <mat-error *ngIf="registerForm.controls.password.hasError('minlength')">
+            Debe tener mínimo 10 caracteres.
+          </mat-error>
+          <mat-error *ngIf="registerForm.controls.password.hasError('pattern')">
+            Incluye mayúsculas, minúsculas, números y símbolos.
+          </mat-error>
+        </mat-form-field>
+
+        <div class="password-meter">
+          <label>Fortaleza de la contraseña</label>
+          <mat-progress-bar [value]="passwordStrength()" mode="determinate"></mat-progress-bar>
+          <ul>
+            <li *ngFor="let hint of passwordHints">{{ hint }}</li>
+          </ul>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Confirma la contraseña</mat-label>
+          <input
+            matInput
+            formControlName="confirmPassword"
+            type="password"
+            autocomplete="new-password"
+            placeholder="**********"
+          />
+          <mat-error *ngIf="registerForm.hasError('passwordMismatch')">
+            Las contraseñas no coinciden.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-checkbox formControlName="acceptTerms">
+          Acepto los
+          <a href="#" target="_blank" rel="noopener">Términos y Condiciones</a>
+          y la
+          <a href="#" target="_blank" rel="noopener">Política de Privacidad</a>.
+        </mat-checkbox>
+
+        <button mat-flat-button color="primary" type="submit" class="full-width">
+          Crear cuenta
+        </button>
+
+        <p class="login-hint">
+          ¿Ya tienes una cuenta?
+          <a routerLink="/auth/login">Inicia sesión aquí</a>
+        </p>
+      </form>
+    </div>
+  </mat-card>
+</section>

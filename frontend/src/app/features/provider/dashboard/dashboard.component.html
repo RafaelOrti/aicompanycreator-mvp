@@ -1,0 +1,66 @@
+<section class="dashboard">
+  <header>
+    <div>
+      <h1>Panel del Proveedor</h1>
+      <p>Resumen de tu actividad reciente y accesos directos a las acciones clave.</p>
+    </div>
+    <div class="actions">
+      <button mat-stroked-button color="primary">
+        <mat-icon>download</mat-icon>
+        Descargar reporte
+      </button>
+      <button mat-flat-button color="primary">
+        <mat-icon>post_add</mat-icon>
+        Nuevo caso de uso
+      </button>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <mat-card *ngFor="let kpi of kpis">
+      <div class="card-icon">
+        <mat-icon>{{ kpi.icon }}</mat-icon>
+      </div>
+      <p class="label">{{ kpi.label }}</p>
+      <h2>{{ kpi.value }}</h2>
+      <span class="trend">{{ kpi.trend }}</span>
+    </mat-card>
+  </div>
+
+  <div class="content-grid">
+    <mat-card class="activity-card">
+      <h3>Actividad reciente</h3>
+      <mat-list>
+        <mat-list-item *ngFor="let notification of notifications">
+          <mat-icon matListItemIcon>notifications</mat-icon>
+          <div matListItemTitle>{{ notification.title }}</div>
+          <div matListItemLine>{{ notification.description }}</div>
+          <div matListItemMeta>{{ notification.time }}</div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
+
+    <div class="right-column">
+      <mat-card class="quick-actions">
+        <h3>Acciones rápidas</h3>
+        <div class="actions-grid">
+          <a *ngFor="let action of quickActions" [routerLink]="action.route">
+            <mat-icon>{{ action.icon }}</mat-icon>
+            <span>{{ action.label }}</span>
+          </a>
+        </div>
+      </mat-card>
+
+      <mat-card class="scores">
+        <h3>Indicadores operativos</h3>
+        <div class="score" *ngFor="let metric of performance">
+          <div>
+            <p>{{ metric.label }}</p>
+            <strong>{{ metric.value }}%</strong>
+          </div>
+          <mat-progress-bar [value]="metric.value"></mat-progress-bar>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</section>

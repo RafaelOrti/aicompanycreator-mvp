@@ -1,0 +1,100 @@
+<section class="search">
+  <header>
+    <div>
+      <h1>Búsqueda manual y filtros avanzados</h1>
+      <p>Selecciona industrias, tecnologías y competencias para explorar casos relevantes.</p>
+    </div>
+    <button mat-flat-button color="primary">
+      <mat-icon>download</mat-icon>
+      Exportar resultados
+    </button>
+  </header>
+
+  <div class="layout">
+    <mat-card class="filters">
+      <h2>Filtros</h2>
+      <form [formGroup]="filters">
+        <section>
+          <h3>Industria</h3>
+          <div class="options" formGroupName="industries">
+            <mat-checkbox formControlName="logistica">Logística</mat-checkbox>
+            <mat-checkbox formControlName="retail">Retail</mat-checkbox>
+            <mat-checkbox formControlName="fintech">Fintech</mat-checkbox>
+            <mat-checkbox formControlName="manufactura">Manufactura</mat-checkbox>
+          </div>
+        </section>
+
+        <mat-divider></mat-divider>
+
+        <section>
+          <h3>Tecnologías</h3>
+          <div class="options" formGroupName="technologies">
+            <mat-checkbox formControlName="langchain">LangChain</mat-checkbox>
+            <mat-checkbox formControlName="langgraph">LangGraph</mat-checkbox>
+            <mat-checkbox formControlName="groq">Groq</mat-checkbox>
+            <mat-checkbox formControlName="tensorflow">TensorFlow</mat-checkbox>
+            <mat-checkbox formControlName="vertex">Vertex AI</mat-checkbox>
+          </div>
+        </section>
+
+        <mat-divider></mat-divider>
+
+        <section>
+          <h3>Competencias de IA</h3>
+          <div class="options" formGroupName="capabilities">
+            <mat-checkbox formControlName="generativa">IA generativa</mat-checkbox>
+            <mat-checkbox formControlName="predictiva">IA predictiva</mat-checkbox>
+            <mat-checkbox formControlName="vision">Visión por computador</mat-checkbox>
+            <mat-checkbox formControlName="nlp">Procesamiento de lenguaje</mat-checkbox>
+          </div>
+        </section>
+
+        <mat-divider></mat-divider>
+
+        <section>
+          <h3>Experiencia del equipo</h3>
+          <div class="options" formGroupName="teamExperience">
+            <mat-checkbox formControlName="senior">Equipo senior (+7 años)</mat-checkbox>
+            <mat-checkbox formControlName="multiPais">Implementaciones multi-país</mat-checkbox>
+            <mat-checkbox formControlName="compliance">Compliance sectorial</mat-checkbox>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button mat-flat-button color="primary" type="button">Aplicar</button>
+          <button mat-button type="button">Limpiar filtros</button>
+        </div>
+      </form>
+    </mat-card>
+
+    <div class="results">
+      <mat-card *ngFor="let item of results">
+        <div class="header">
+          <div>
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.provider }} · {{ item.industry }}</p>
+          </div>
+          <span class="updated">{{ item.lastUpdated }}</span>
+        </div>
+        <mat-chip-set>
+          <mat-chip *ngFor="let technology of item.technologies" selected>
+            {{ technology }}
+          </mat-chip>
+        </mat-chip-set>
+        <div class="kpis">
+          <span *ngFor="let kpi of item.kpis">{{ kpi }}</span>
+        </div>
+        <div class="actions">
+          <button mat-button color="primary">
+            <mat-icon>visibility</mat-icon>
+            Ver detalle
+          </button>
+          <button mat-stroked-button color="primary">
+            <mat-icon>favorite</mat-icon>
+            Guardar proveedor
+          </button>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</section>

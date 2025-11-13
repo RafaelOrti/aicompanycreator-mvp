@@ -1,0 +1,104 @@
+.settings {
+  display: grid;
+  gap: 2rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #0b1f4b;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: #4a5c7a;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(360px, 1.2fr) minmax(320px, 1fr);
+
+  @media (max-width: 1200px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+mat-card {
+  border-radius: 22px;
+  padding: 1.75rem;
+  display: grid;
+  gap: 1.2rem;
+
+  h2 {
+    margin: 0;
+    color: #0b1f4b;
+  }
+
+  h3 {
+    margin: 0;
+    color: #1d4ed8;
+  }
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+
+  mat-form-field {
+    margin-bottom: 0;
+  }
+
+  mat-slide-toggle {
+    font-weight: 600;
+  }
+}
+
+mat-chip-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.notifications {
+  padding-bottom: 0.5rem;
+}
+
+.template-card {
+  padding: 1.1rem;
+  border-radius: 16px;
+  background: #f6f8fc;
+  display: grid;
+  gap: 0.5rem;
+
+  strong {
+    color: #0b1f4b;
+  }
+
+  p {
+    margin: 0;
+    color: #4a5c7a;
+  }
+
+  button {
+    justify-self: flex-start;
+  }
+}
+
+
+
+

@@ -1,0 +1,95 @@
+version: '3.8'
+
+services:
+  # PostgreSQL con extensión pgvector para almacenar embeddings
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: aicompany_postgres
+    environment:
+      POSTGRES_DB: aicompany
+      POSTGRES_USER: aicompany_user
+      POSTGRES_PASSWORD: aicompany_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aicompany_user -d aicompany"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - aicompany_network
+
+  # Servicio Python con FastAPI, LangChain y OpenRouter (GRATUITO)
+  python-service:
+    build:
+      context: ./python-service
+      dockerfile: Dockerfile
+    container_name: aicompany_python
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      DATABASE_URL: postgresql://aicompany_user:aicompany_pass@postgres:5432/aicompany
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./python-service:/app
+    networks:
+      - aicompany_network
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Backend NestJS
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aicompany_backend
+    environment:
+      PORT: 3800
+      DATABASE_URL: postgresql://aicompany_user:aicompany_pass@postgres:5432/aicompany
+      PYTHON_SERVICE_URL: http://python-service:8000
+    ports:
+      - "3800:3800"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      python-service:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - aicompany_network
+    command: npm run start:dev
+
+  # Frontend Angular
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: aicompany_frontend
+    environment:
+      API_URL: http://localhost:3800
+    ports:
+      - "4800:4800"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - aicompany_network
+    command: npx ng serve --host 0.0.0.0 --port 4800 --disable-host-check
+
+volumes:
+  postgres_data:
+
+networks:
+  aicompany_network:
+    driver: bridge
+
+

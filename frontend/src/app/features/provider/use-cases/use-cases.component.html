@@ -1,0 +1,135 @@
+<section class="use-cases">
+  <div class="header">
+    <div>
+      <h1>Casos de uso</h1>
+      <p>
+        Publica tus casos de éxito destacando el problema, la solución, las tecnologías y los KPIs
+        que demuestran el impacto.
+      </p>
+    </div>
+    <button mat-flat-button color="primary" (click)="saveUseCase()">
+      <mat-icon>save</mat-icon>
+      Guardar caso de uso
+    </button>
+  </div>
+
+  <div class="content">
+    <mat-card class="form-card">
+      <h2>Nuevo caso de uso</h2>
+      <form [formGroup]="caseForm">
+        <mat-form-field appearance="outline">
+          <mat-label>Título orientado al resultado</mat-label>
+          <input matInput formControlName="title" placeholder="Optimización de logística predictiva" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Problema del cliente</mat-label>
+          <textarea matInput rows="3" formControlName="problem"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Solución implementada</mat-label>
+          <textarea matInput rows="4" formControlName="solution"></textarea>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Industria / sector</mat-label>
+            <mat-select formControlName="industry">
+              <mat-option *ngFor="let industry of industries" [value]="industry">
+                {{ industry }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Tecnologías utilizadas</mat-label>
+            <mat-select formControlName="technologies" multiple>
+              <mat-option *ngFor="let technology of technologies" [value]="technology">
+                {{ technology }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="kpis">
+          <h3>Resultados y KPIs</h3>
+          <div class="kpi-grid" formArrayName="kpis">
+            <div class="kpi" *ngFor="let kpi of kpis.controls; let i = index" [formGroupName]="i">
+              <mat-form-field appearance="outline">
+                <mat-label>Indicador</mat-label>
+                <input matInput formControlName="label" placeholder="Reducción de costes" />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Valor</mat-label>
+                <input matInput formControlName="value" placeholder="15%" />
+              </mat-form-field>
+              <button mat-icon-button type="button" (click)="removeKpi(i)" [disabled]="kpis.length === 1">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+          <button mat-stroked-button type="button" (click)="addKpi()">
+            <mat-icon>add</mat-icon>
+            Añadir KPI
+          </button>
+        </div>
+      </form>
+    </mat-card>
+
+    <mat-card class="library-card">
+      <h2>Biblioteca de casos publicados</h2>
+      <mat-accordion>
+        <mat-expansion-panel *ngFor="let item of useCases" [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ item.title }}</mat-panel-title>
+            <mat-panel-description>
+              {{ item.industry }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+
+          <div class="case-section">
+            <h3>Problema</h3>
+            <p>{{ item.problem }}</p>
+          </div>
+
+          <div class="case-section">
+            <h3>Solución</h3>
+            <p>{{ item.solution }}</p>
+          </div>
+
+          <div class="case-section">
+            <h3>Resultados</h3>
+            <mat-chip-listbox>
+              <mat-chip-option *ngFor="let result of item.results" selected>
+                {{ result.label }}: {{ result.value }}
+              </mat-chip-option>
+            </mat-chip-listbox>
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <div class="case-footer">
+            <div class="stack">
+              <span *ngFor="let tech of item.stack">{{ tech }}</span>
+            </div>
+            <div class="footer-actions">
+              <button mat-button color="primary">
+                <mat-icon>star</mat-icon>
+                Destacar
+              </button>
+              <button mat-button color="primary">
+                <mat-icon>edit</mat-icon>
+                Editar
+              </button>
+              <button mat-button color="warn">
+                <mat-icon>delete</mat-icon>
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </mat-card>
+  </div>
+</section>

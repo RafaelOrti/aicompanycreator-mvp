@@ -1,0 +1,51 @@
+<section class="dashboard-shell">
+  @if (user(); as loggedUser) {
+    <header class="dashboard-header">
+      <div>
+        <p class="welcome">Hola, {{ loggedUser.name }}</p>
+        <h1>Elige cómo continuar</h1>
+        <p class="hint">Accede a las áreas habilitadas según tus roles dentro de la plataforma.</p>
+      </div>
+    </header>
+
+    <div class="role-grid">
+      @for (section of availableSections(); track section.role) {
+        <mat-card>
+          <mat-card-header>
+            <div mat-card-avatar class="role-icon">
+              <mat-icon>{{ section.icon }}</mat-icon>
+            </div>
+            <mat-card-title>{{ section.label }}</mat-card-title>
+            <mat-card-subtitle>{{ section.description }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <ul>
+              @for (item of section.items; track item.route) {
+                <li>
+                  <a [routerLink]="item.route">
+                    <span>{{ item.label }}</span>
+                    <mat-icon>arrow_forward</mat-icon>
+                  </a>
+                  @if (item.description) {
+                    <p class="item-description">{{ item.description }}</p>
+                  }
+                </li>
+              }
+            </ul>
+          </mat-card-content>
+          <mat-card-actions>
+            <a mat-stroked-button color="primary" [routerLink]="section.items[0].route">
+              Ir a {{ section.items[0].label }}
+            </a>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  } @else {
+    <div class="redirect-hint">
+      <mat-icon>lock</mat-icon>
+      <p>Necesitas iniciar sesión para ver este contenido. Redirigiendo…</p>
+    </div>
+  }
+</section>
+

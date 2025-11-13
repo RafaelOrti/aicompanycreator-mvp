@@ -1,0 +1,32 @@
+<section class="verification-wrapper">
+  <mat-card>
+    <div class="icon-bubble">
+      <mat-icon>forward_to_inbox</mat-icon>
+    </div>
+    <h1>Confirma tu correo electrónico</h1>
+    <p>
+      Hemos enviado un enlace de verificación a
+      <strong>{{ email() }}</strong>. Revisa la bandeja de entrada y el spam
+      para activar tu cuenta.
+    </p>
+
+    <div class="actions">
+      <button mat-flat-button color="primary" (click)="resend()">
+        Reenviar correo de verificación
+      </button>
+      <button mat-stroked-button color="accent" (click)="changeEmail()">
+        Cambiar correo electrónico
+      </button>
+    </div>
+
+    <p class="meta">
+      Último envío:
+      <span>{{ lastSentAt() | date: 'dd/MM/yyyy HH:mm' }}</span>
+    </p>
+
+    <a routerLink="/auth/login" class="back-link">
+      <mat-icon>arrow_back</mat-icon>
+      Volver al inicio de sesión
+    </a>
+  </mat-card>
+</section>

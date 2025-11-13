@@ -1,0 +1,101 @@
+<section class="transactions">
+  <header>
+    <div>
+      <h1>Transacciones y planes</h1>
+      <p>Visualiza suscripciones activas, cobros recientes y gestiona reembolsos.</p>
+    </div>
+    <div class="actions">
+      <button mat-stroked-button color="primary">
+        <mat-icon>picture_as_pdf</mat-icon>
+        Exportar reporte
+      </button>
+      <button mat-flat-button color="primary">
+        <mat-icon>credit_score</mat-icon>
+        Conciliar pagos
+      </button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <mat-card class="plans">
+      <h2>Planes disponibles</h2>
+      <div class="plan" *ngFor="let plan of plans">
+        <mat-icon>{{ plan.icon }}</mat-icon>
+        <div>
+          <h3>{{ plan.title }}</h3>
+          <p>{{ plan.summary }}</p>
+        </div>
+        <button mat-button color="primary">Configurar</button>
+      </div>
+    </mat-card>
+
+    <mat-card class="summary">
+      <h2>Resumen de ingresos</h2>
+      <div class="cards">
+        <mat-card>
+          <h3>MRR actual</h3>
+          <strong>15.250 €</strong>
+          <span>+12% vs mes anterior</span>
+        </mat-card>
+        <mat-card>
+          <h3>Pagos pendientes</h3>
+          <strong>1.248 €</strong>
+          <span>5 proveedores</span>
+        </mat-card>
+        <mat-card>
+          <h3>Reembolsos</h3>
+          <strong>95 €</strong>
+          <span>Últimos 30 días</span>
+        </mat-card>
+      </div>
+    </mat-card>
+  </div>
+
+  <mat-card class="table-card">
+    <div class="title">
+      <h2>Transacciones recientes</h2>
+      <div class="buttons">
+        <button mat-stroked-button color="primary">Programar descarga</button>
+        <button mat-flat-button color="primary">Añadir manualmente</button>
+      </div>
+    </div>
+    <table mat-table [dataSource]="transactions">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>Referencia</th>
+        <td mat-cell *matCellDef="let tx">{{ tx.id }}</td>
+      </ng-container>
+      <ng-container matColumnDef="provider">
+        <th mat-header-cell *matHeaderCellDef>Proveedor</th>
+        <td mat-cell *matCellDef="let tx">{{ tx.provider }}</td>
+      </ng-container>
+      <ng-container matColumnDef="plan">
+        <th mat-header-cell *matHeaderCellDef>Plan</th>
+        <td mat-cell *matCellDef="let tx">{{ tx.plan }}</td>
+      </ng-container>
+      <ng-container matColumnDef="amount">
+        <th mat-header-cell *matHeaderCellDef>Importe</th>
+        <td mat-cell *matCellDef="let tx">{{ tx.amount }}</td>
+      </ng-container>
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef>Fecha</th>
+        <td mat-cell *matCellDef="let tx">{{ tx.date }}</td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Estado</th>
+        <td mat-cell *matCellDef="let tx">
+          <mat-chip [color]="tx.status === 'Pagado' ? 'primary' : tx.status === 'Pendiente' ? 'accent' : 'warn'" selected>
+            {{ tx.status }}
+          </mat-chip>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let tx">
+          <button mat-button color="primary">Ver detalle</button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="['id', 'provider', 'plan', 'amount', 'date', 'status', 'actions']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['id', 'provider', 'plan', 'amount', 'date', 'status', 'actions']"></tr>
+    </table>
+  </mat-card>
+</section>

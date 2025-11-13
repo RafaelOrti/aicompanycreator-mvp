@@ -1,0 +1,108 @@
+<section class="leads">
+  <header>
+    <div>
+      <h1>Bandeja de leads</h1>
+      <p>Gestiona conversaciones, resumenes y estado de los contactos generados por la plataforma.</p>
+    </div>
+    <div class="header-actions">
+      <button mat-stroked-button color="primary">
+        <mat-icon>file_download</mat-icon>
+        Exportar CRM
+      </button>
+      <button mat-flat-button color="primary">
+        <mat-icon>auto_awesome</mat-icon>
+        Asistente IA
+      </button>
+    </div>
+  </header>
+
+  <div class="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>Buscar empresa o proyecto</mat-label>
+      <input matInput formControlName="search" placeholder="HP, chatbot, logística..." />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-button-toggle-group formControlName="status" color="primary">
+      <mat-button-toggle *ngFor="let status of leadStatuses" [value]="status">
+        {{ status }}
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="columns">
+    <mat-card class="leads-list">
+      <h2>Conversaciones</h2>
+      <mat-list>
+        <mat-list-item
+          *ngFor="let lead of filteredLeads()"
+          (click)="selectLead(lead.id)"
+          [class.active]="lead.id === selectedLeadId()"
+        >
+          <mat-icon matListItemIcon>business_center</mat-icon>
+          <div matListItemTitle>{{ lead.company }}</div>
+          <div matListItemLine>{{ lead.projectName }}</div>
+          <div matListItemMeta>{{ lead.lastActivity }}</div>
+          <mat-chip-set>
+            <mat-chip [color]="lead.priority === 'Alta' ? 'warn' : 'primary'" selected>
+              {{ lead.priority }}
+            </mat-chip>
+            <mat-chip>{{ lead.status }}</mat-chip>
+          </mat-chip-set>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
+
+    <mat-card class="conversation" *ngIf="selectedLead as lead">
+      <div class="header">
+        <div>
+          <h2>{{ lead.company }}</h2>
+          <p>{{ lead.projectName }}</p>
+        </div>
+        <div class="status-controls">
+          <button mat-stroked-button (click)="markAs('Contactado')">Marcar contactado</button>
+          <button mat-stroked-button (click)="markAs('En negociación')">En negociación</button>
+          <button mat-stroked-button color="primary" (click)="markAs('Cerrado')">Cerrar</button>
+        </div>
+      </div>
+
+      <mat-chip-set>
+        <mat-chip *ngFor="let kpi of lead.kpiFocus" selected>{{ kpi }}</mat-chip>
+      </mat-chip-set>
+
+      <p class="summary">{{ lead.summary }}</p>
+
+      <mat-divider></mat-divider>
+
+      <div class="messages">
+        <div class="message" *ngFor="let message of lead.conversation">
+          <div class="bubble" [class.outgoing]="message.author === 'proveedor'">
+            <mat-icon>{{ message.author === 'proveedor' ? 'support_agent' : 'person' }}</mat-icon>
+            <div>
+              <strong>{{ message.author === 'proveedor' ? 'Tú' : lead.company }}</strong>
+              <p>{{ message.message }}</p>
+              <span>{{ message.timestamp }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Responder</mat-label>
+          <textarea matInput rows="3" placeholder="Resume el valor que aportaremos..."></textarea>
+        </mat-form-field>
+        <div class="composer-actions">
+          <button mat-stroked-button type="button">
+            <mat-icon>attachment</mat-icon>
+            Adjuntar propuesta
+          </button>
+          <button mat-flat-button color="primary" type="button">
+            <mat-icon>send</mat-icon>
+            Enviar mensaje
+          </button>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+</section>

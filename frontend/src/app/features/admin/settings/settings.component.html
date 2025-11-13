@@ -1,0 +1,77 @@
+<section class="settings">
+  <header>
+    <div>
+      <h1>Configuración de la plataforma</h1>
+      <p>Administra parámetros del chatbot, plantillas y notificaciones automáticas.</p>
+    </div>
+    <button mat-flat-button color="primary">
+      <mat-icon>save</mat-icon>
+      Guardar cambios
+    </button>
+  </header>
+
+  <div class="grid">
+    <mat-card>
+      <h2>Ajustes del chatbot</h2>
+      <form [formGroup]="chatbotForm">
+        <mat-form-field appearance="outline">
+          <mat-label>Modelo principal</mat-label>
+          <mat-select formControlName="model">
+            <mat-option value="LogicGPT">LogicGPT</mat-option>
+            <mat-option value="Groq-Mixtral">Groq-Mixtral</mat-option>
+            <mat-option value="Llama-Groq">Llama-Groq</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Proveedor alternativo</mat-label>
+          <mat-select formControlName="fallbackProvider">
+            <mat-option value="OpenAI">OpenAI</mat-option>
+            <mat-option value="AzureOpenAI">Azure OpenAI</mat-option>
+            <mat-option value="Anthropic">Anthropic</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Modo</mat-label>
+          <input matInput formControlName="mode" placeholder="Conversacional" />
+        </mat-form-field>
+
+        <mat-slide-toggle formControlName="streaming">Respuestas en streaming</mat-slide-toggle>
+        <mat-slide-toggle formControlName="guardrails">Activar guardrails y moderación</mat-slide-toggle>
+
+        <mat-divider></mat-divider>
+        <h3>Prompt de interacción</h3>
+        <mat-chip-set>
+          <mat-chip *ngFor="let prompt of prompts" selected>{{ prompt }}</mat-chip>
+        </mat-chip-set>
+        <mat-form-field appearance="outline">
+          <mat-label>Prompt base</mat-label>
+          <textarea matInput rows="3" placeholder="Eres un asesor de IA especializado en logística..."></textarea>
+        </mat-form-field>
+      </form>
+    </mat-card>
+
+    <mat-card>
+      <h2>Notificaciones automáticas</h2>
+      <form [formGroup]="notificationsForm" class="notifications">
+        <mat-slide-toggle formControlName="welcomeEmail">Correo de bienvenida</mat-slide-toggle>
+        <mat-slide-toggle formControlName="paymentConfirmation">Confirmación de pago</mat-slide-toggle>
+        <mat-slide-toggle formControlName="leadDigest">Resumen semanal de leads</mat-slide-toggle>
+        <mat-slide-toggle formControlName="systemAlerts">Alertas críticas del sistema</mat-slide-toggle>
+      </form>
+      <mat-divider></mat-divider>
+      <h3>Plantillas</h3>
+      <div class="template-card">
+        <strong>Pago confirmado</strong>
+        <p>Actualiza el copy que reciben los proveedores al completar una suscripción.</p>
+        <button mat-stroked-button color="primary">Editar plantilla</button>
+      </div>
+      <div class="template-card">
+        <strong>Nuevo lead</strong>
+        <p>Notificación instantánea para proveedores cuando un cliente abre conversación.</p>
+        <button mat-stroked-button color="primary">Editar plantilla</button>
+      </div>
+    </mat-card>
+  </div>
+</section>

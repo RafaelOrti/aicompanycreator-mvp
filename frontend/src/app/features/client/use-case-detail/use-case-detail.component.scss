@@ -1,0 +1,175 @@
+.use-case-detail {
+  display: grid;
+  gap: 2rem;
+}
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  h1 {
+    margin: 0;
+    font-size: 2.1rem;
+    color: #0b1f4b;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: #4a5c7a;
+    max-width: 760px;
+  }
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+
+  .match {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    background: #e0f2fe;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+}
+
+mat-tab-group {
+  background: transparent;
+}
+
+.tab-content {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+mat-card {
+  border-radius: 22px;
+  padding: 1.75rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    color: #0b1f4b;
+  }
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #4a5c7a;
+
+    mat-icon {
+      color: #1d4ed8;
+    }
+  }
+}
+
+.timeline {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+  .step {
+    padding: 1rem;
+    border-radius: 16px;
+    background: #f6f8fc;
+    display: grid;
+    gap: 0.5rem;
+
+    strong {
+      color: #0b1f4b;
+    }
+
+    span {
+      color: #4a5c7a;
+    }
+  }
+}
+
+mat-chip-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stories {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+blockquote {
+  margin: 0;
+  font-style: italic;
+  color: #1d4ed8;
+}
+
+.team-card {
+  display: grid;
+  gap: 1rem;
+
+  .member {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 16px;
+    background: #f6f8fc;
+
+    mat-icon {
+      font-size: 3rem;
+      color: #1d4ed8;
+    }
+
+    h3 {
+      margin: 0;
+      color: #0b1f4b;
+    }
+
+    p {
+      margin: 0.2rem 0;
+      color: #1d4ed8;
+    }
+
+    span {
+      color: #4a5c7a;
+    }
+  }
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  span {
+    padding: 0.65rem 1.1rem;
+    border-radius: 14px;
+    background: #eef2ff;
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+}
+
+
+
+

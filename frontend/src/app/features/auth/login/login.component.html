@@ -1,0 +1,96 @@
+<section class="auth-wrapper">
+  <mat-card class="auth-card">
+    <div class="visual-pane">
+      <div class="overlay">
+        <p class="section">AI Company Creator</p>
+        <h1>¡Bienvenido de nuevo!</h1>
+        <p class="subtitle">Tu plataforma B2B de Inteligencia Artificial</p>
+        <ul>
+          <li>Casos de uso reales y verificables</li>
+          <li>Match inteligente con proveedores especializados</li>
+          <li>Contratos seguros por hitos y SLA</li>
+        </ul>
+      </div>
+    </div>
+    <div class="form-pane">
+      <header>
+        <h2>Acceso Seguro</h2>
+        <p>Ingresa tus credenciales para continuar.</p>
+      </header>
+      <form [formGroup]="loginForm" (ngSubmit)="submit()" class="auth-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Correo electrónico</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="nombre@empresa.com" />
+          <mat-error *ngIf="loginForm.controls.email.hasError('required')">
+            El correo es obligatorio.
+          </mat-error>
+          <mat-error *ngIf="loginForm.controls.email.hasError('email')">
+            Introduce un correo válido.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <input
+            matInput
+            [type]="hidePassword() ? 'password' : 'text'"
+            formControlName="password"
+            placeholder="Tu contraseña segura"
+            autocomplete="current-password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="hidePassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+          >
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="loginForm.controls.password.hasError('required')">
+            La contraseña es obligatoria.
+          </mat-error>
+          <mat-error *ngIf="loginForm.controls.password.hasError('minlength')">
+            Debe tener al menos 8 caracteres.
+          </mat-error>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-checkbox formControlName="rememberMe">Mantener sesión iniciada</mat-checkbox>
+          <a routerLink="/auth/forgot-password">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <div class="security-hint" *ngIf="requireRecaptcha()">
+          <mat-icon color="warn">shield</mat-icon>
+          <span>Se requerirá verificación reCAPTCHA en el próximo intento.</span>
+        </div>
+
+        <button mat-flat-button color="primary" type="submit" class="full-width">
+          Iniciar sesión
+        </button>
+      </form>
+
+      <mat-divider class="section-divider">o continúa con</mat-divider>
+
+      <div class="social-login">
+        <button mat-stroked-button color="primary" type="button">
+          <mat-icon>mail</mat-icon>
+          Google
+        </button>
+        <button mat-stroked-button color="primary" type="button">
+          <mat-icon>apple</mat-icon>
+          Apple ID
+        </button>
+        <button mat-stroked-button color="primary" type="button">
+          <mat-icon>work</mat-icon>
+          Microsoft
+        </button>
+      </div>
+
+      <p class="register-hint">
+        ¿No tienes cuenta?
+        <a routerLink="/auth/register">Crear cuenta</a>
+      </p>
+    </div>
+  </mat-card>
+</section>

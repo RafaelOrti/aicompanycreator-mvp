@@ -1,0 +1,181 @@
+.dashboard {
+  display: grid;
+  gap: 2rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #0b1f4b;
+  }
+
+  p {
+    margin: 0.4rem 0 0;
+    color: #4a5c7a;
+  }
+
+  .actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+
+  mat-card {
+    padding: 1.75rem;
+    display: grid;
+    gap: 0.5rem;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff, #f0f5ff);
+    box-shadow: 0 16px 30px rgba(15, 50, 96, 0.12);
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(29, 78, 216, 0.12);
+      display: grid;
+      place-items: center;
+      color: #1d4ed8;
+      font-size: 1.4rem;
+    }
+
+    .label {
+      margin: 0;
+      color: #607094;
+      font-size: 0.95rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #0b1f4b;
+    }
+
+    .trend {
+      color: #16a34a;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+  }
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.1fr;
+  gap: 1.5rem;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.activity-card {
+  border-radius: 22px;
+  padding: 1.5rem;
+
+  h3 {
+    margin: 0 0 1rem;
+    color: #0b1f4b;
+  }
+
+  mat-list-item {
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    background: #f6f8fc;
+
+    mat-icon {
+      color: #1d4ed8;
+    }
+  }
+}
+
+.right-column {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.quick-actions {
+  padding: 1.5rem;
+  border-radius: 22px;
+
+  h3 {
+    margin: 0 0 1rem;
+    color: #0b1f4b;
+  }
+}
+
+.actions-grid {
+  display: grid;
+  gap: 0.75rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    text-decoration: none;
+    background: #f1f5ff;
+    color: #1d4ed8;
+    font-weight: 600;
+
+    mat-icon {
+      font-size: 1.4rem;
+    }
+  }
+}
+
+.scores {
+  padding: 1.5rem;
+  border-radius: 22px;
+
+  h3 {
+    margin: 0 0 1rem;
+    color: #0b1f4b;
+  }
+}
+
+.score {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  p {
+    margin: 0;
+    color: #4a5c7a;
+  }
+
+  strong {
+    color: #0b1f4b;
+    font-size: 1.2rem;
+  }
+}
+
+
+
+

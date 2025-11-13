@@ -1,0 +1,76 @@
+.users {
+  display: grid;
+  gap: 2rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #0b1f4b;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: #4a5c7a;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+mat-card {
+  border-radius: 22px;
+  padding: 1.75rem;
+  display: grid;
+  gap: 1rem;
+
+  .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    h2 {
+      margin: 0;
+      color: #0b1f4b;
+    }
+  }
+}
+
+table {
+  width: 100%;
+
+  th {
+    color: #607094;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 1rem 0.5rem;
+    color: #0b1f4b;
+  }
+}
+
+mat-slide-toggle {
+  font-weight: 600;
+}
+
+
+
+

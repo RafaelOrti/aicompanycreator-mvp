@@ -1,0 +1,83 @@
+<section class="profile">
+  <header>
+    <div>
+      <h1>Perfil de empresa</h1>
+      <p>{{ profile.description }}</p>
+      <div class="actions">
+        <button mat-flat-button color="primary">
+          <mat-icon>edit</mat-icon>
+          Editar perfil
+        </button>
+        <button mat-stroked-button color="primary">
+          <mat-icon>visibility</mat-icon>
+          Vista pública
+        </button>
+      </div>
+    </div>
+    <mat-card class="cover-card">
+      <div class="logo">LogicAI</div>
+      <p>{{ profile.elevatorPitch }}</p>
+      <a [href]="profile.website" target="_blank" rel="noopener">
+        <mat-icon>language</mat-icon>
+        {{ profile.website }}
+      </a>
+      <a [href]="profile.videoUrl" target="_blank" rel="noopener">
+        <mat-icon>play_circle</mat-icon>
+        Video corporativo
+      </a>
+    </mat-card>
+  </header>
+
+  <div class="grid">
+    <mat-card class="value-card">
+      <h2>Propuesta de valor</h2>
+      <ul>
+        <li *ngFor="let value of valueProposition">
+          <mat-icon>star</mat-icon>
+          <span>{{ value }}</span>
+        </li>
+      </ul>
+    </mat-card>
+
+    <mat-card class="competencies-card">
+      <h2>Competencias clave</h2>
+      <mat-chip-listbox>
+        <mat-chip-option *ngFor="let competency of competencies" selected>
+          {{ competency }}
+        </mat-chip-option>
+      </mat-chip-listbox>
+    </mat-card>
+
+    <mat-card class="team-card">
+      <h2>Equipo y expertise</h2>
+      <div class="team-grid">
+        <div class="member" *ngFor="let person of team">
+          <mat-icon>account_circle</mat-icon>
+          <div>
+            <h3>{{ person.name }}</h3>
+            <p>{{ person.role }}</p>
+            <span>{{ person.experience }}</span>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="stack-card">
+      <h2>Stack tecnológico</h2>
+      <div class="stack-grid">
+        <span *ngFor="let item of stack">{{ item }}</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="clients-card">
+      <h2>Casos de éxito y clientes</h2>
+      <mat-list>
+        <mat-list-item *ngFor="let client of clients">
+          <mat-icon matListItemIcon>emoji_events</mat-icon>
+          <div matListItemTitle>{{ client.name }}</div>
+          <div matListItemLine>{{ client.testimonial }}</div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
+  </div>
+</section>

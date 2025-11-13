@@ -1,0 +1,88 @@
+<section class="dashboard">
+  <header>
+    <div>
+      <h1>Descubre soluciones de IA para tu negocio</h1>
+      <p>
+        Describe el reto que quieres resolver y nuestro copiloto de IA te sugiere casos de uso y
+        proveedores validados.
+      </p>
+      <div class="prompt-area">
+        <mat-icon>smart_toy</mat-icon>
+        <div>
+          <span>¿En qué podemos ayudarte hoy?</span>
+          <div class="chips">
+            <button mat-stroked-button color="primary" *ngFor="let prompt of quickPrompts">
+              {{ prompt }}
+            </button>
+          </div>
+        </div>
+        <button mat-flat-button color="primary" routerLink="/client/chatbot">
+          Abrir chatbot
+        </button>
+      </div>
+    </div>
+    <mat-card class="metrics">
+      <h3>Resumen de impacto</h3>
+      <ul>
+        <li>
+          <strong>12</strong>
+          Casos guardados
+        </li>
+        <li>
+          <strong>5</strong>
+          Proveedores favoritos
+        </li>
+        <li>
+          <strong>3</strong>
+          Proyectos en curso
+        </li>
+      </ul>
+    </mat-card>
+  </header>
+
+  <div class="content-grid">
+    <mat-card class="recommended">
+      <div class="title">
+        <h2>Casos de uso recomendados</h2>
+        <button mat-button color="primary" routerLink="/client/results">
+          Ver todos
+        </button>
+      </div>
+      <div class="cards">
+        <mat-card *ngFor="let useCase of recommendedCases">
+          <span class="badge">{{ useCase.match }}% match</span>
+          <h3>{{ useCase.title }}</h3>
+          <p>{{ useCase.provider }}</p>
+          <mat-chip-set>
+            <mat-chip *ngFor="let kpi of useCase.kpis" selected>{{ kpi }}</mat-chip>
+          </mat-chip-set>
+          <button mat-stroked-button color="primary" routerLink="/client/use-cases/1">
+            Ver más
+          </button>
+        </mat-card>
+      </div>
+    </mat-card>
+
+    <mat-card class="featured">
+      <div class="title">
+        <h2>Proveedores destacados</h2>
+        <button mat-button color="primary" routerLink="/client/search">
+          Explorar todos
+        </button>
+      </div>
+      <div class="providers">
+        <div class="provider" *ngFor="let provider of featuredProviders">
+          <div class="avatar">{{ provider.name[0] }}</div>
+          <div>
+            <h3>{{ provider.name }}</h3>
+            <p>{{ provider.focus }}</p>
+          </div>
+          <span class="rating">
+            <mat-icon>star</mat-icon>
+            {{ provider.rating }}
+          </span>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+</section>

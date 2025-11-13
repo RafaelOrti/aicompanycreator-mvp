@@ -1,0 +1,146 @@
+.auth-wrapper {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(120deg, #eef2ff 0%, #ffffff 100%);
+}
+
+.auth-card {
+  max-width: 1160px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 28px 54px rgba(14, 28, 58, 0.12);
+}
+
+.hero-pane {
+  position: relative;
+  background: linear-gradient(165deg, #061432 0%, #1d4ed8 100%);
+  color: #ffffff;
+  padding: clamp(2.5rem, 5vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  max-width: 420px;
+  display: grid;
+  gap: 1.25rem;
+
+  h1 {
+    font-size: clamp(1.9rem, 2.8vw, 2.6rem);
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.05rem;
+    opacity: 0.82;
+  }
+
+  .highlights {
+    mat-chip-listbox {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    mat-chip-option {
+      --mdc-chip-elevated-container-color: rgba(255, 255, 255, 0.08);
+      --mdc-chip-elevated-hover-state-layer-color: rgba(255, 255, 255, 0.12);
+      --mdc-chip-label-text-color: #ffffff;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      padding-inline: 0.75rem;
+      height: auto;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+  }
+}
+
+.form-pane {
+  padding: clamp(2.5rem, 4vw, 3.25rem);
+  display: grid;
+  gap: 1.75rem;
+  background: #ffffff;
+
+  header {
+    display: grid;
+    gap: 0.5rem;
+
+    h2 {
+      margin: 0;
+      color: #0b1f4b;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: #4a5c7a;
+    }
+  }
+}
+
+.auth-form {
+  display: grid;
+  gap: 1.5rem;
+
+  a {
+    color: #1a56db;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  mat-checkbox {
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+}
+
+.password-meter {
+  display: grid;
+  gap: 0.5rem;
+
+  label {
+    font-weight: 600;
+    color: #0b1f4b;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: #607094;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+}
+
+.full-width {
+  width: 100%;
+  padding: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.login-hint {
+  margin: 0;
+  text-align: center;
+  color: #4a5c7a;
+
+  a {
+    font-weight: 600;
+  }
+}
+
+
+
+

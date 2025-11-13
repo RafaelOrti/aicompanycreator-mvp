@@ -1,0 +1,80 @@
+<section class="projects">
+  <header>
+    <div>
+      <h1>Gestión de proyectos y proveedores</h1>
+      <p>Da seguimiento a tus búsquedas, proveedores guardados y estado de contacto.</p>
+    </div>
+    <button mat-flat-button color="primary">
+      <mat-icon>note_add</mat-icon>
+      Nuevo requerimiento
+    </button>
+  </header>
+
+  <div class="grid">
+    <mat-card class="history">
+      <div class="title">
+        <h2>Historial de búsquedas</h2>
+        <button mat-button color="primary">
+          <mat-icon>download</mat-icon>
+          Exportar
+        </button>
+      </div>
+      <table mat-table [dataSource]="history" class="table">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>Referencia</th>
+          <td mat-cell *matCellDef="let item">{{ item.id }}</td>
+        </ng-container>
+        <ng-container matColumnDef="topic">
+          <th mat-header-cell *matHeaderCellDef>Tema</th>
+          <td mat-cell *matCellDef="let item">{{ item.topic }}</td>
+        </ng-container>
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Fecha</th>
+          <td mat-cell *matCellDef="let item">{{ item.date }}</td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let item">
+            <mat-chip color="primary" selected>{{ item.status }}</mat-chip>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="['id', 'topic', 'date', 'status']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['id', 'topic', 'date', 'status']"></tr>
+      </table>
+    </mat-card>
+
+    <mat-card class="providers">
+      <h2>Proveedores guardados</h2>
+      <mat-list>
+        <mat-list-item *ngFor="let provider of savedProviders">
+          <mat-icon matListItemIcon>shield</mat-icon>
+          <div matListItemTitle>{{ provider.name }}</div>
+          <div matListItemLine>{{ provider.expertise }}</div>
+          <span class="match">{{ provider.match }}% match</span>
+          <mat-chip>{{ provider.contactStatus }}</mat-chip>
+          <button mat-icon-button color="primary">
+            <mat-icon>chat</mat-icon>
+          </button>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
+
+    <mat-card class="contacts">
+      <h2>Estado de contactos</h2>
+      <div class="contact" *ngFor="let contact of contacts">
+        <div>
+          <h3>{{ contact.provider }}</h3>
+          <p>{{ contact.stage }}</p>
+        </div>
+        <div class="details">
+          <span>{{ contact.nextAction }}</span>
+          <small>Responsable: {{ contact.owner }}</small>
+        </div>
+        <div class="actions">
+          <button mat-button color="primary">Actualizar</button>
+          <button mat-stroked-button color="primary">Ver conversación</button>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+</section>

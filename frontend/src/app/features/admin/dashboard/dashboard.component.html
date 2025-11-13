@@ -1,0 +1,67 @@
+<section class="dashboard">
+  <header>
+    <div>
+      <h1>Panel principal</h1>
+      <p>Monitorea KPIs de la plataforma, actividad reciente y resumen de planes.</p>
+    </div>
+    <div class="actions">
+      <button mat-stroked-button color="primary">
+        <mat-icon>download</mat-icon>
+        Exportar métricas
+      </button>
+      <button mat-flat-button color="primary">
+        <mat-icon>settings</mat-icon>
+        Configurar alertas
+      </button>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <mat-card *ngFor="let kpi of kpis">
+      <div class="icon">
+        <mat-icon>{{ kpi.icon }}</mat-icon>
+      </div>
+      <p>{{ kpi.label }}</p>
+      <h2>{{ kpi.value | number: '1.0-0' }}</h2>
+      <span>{{ kpi.trend }}</span>
+    </mat-card>
+  </div>
+
+  <div class="grid">
+    <mat-card class="plans">
+      <h2>Planes de suscripción</h2>
+      <table mat-table [dataSource]="planSummary">
+        <ng-container matColumnDef="plan">
+          <th mat-header-cell *matHeaderCellDef>Plan</th>
+          <td mat-cell *matCellDef="let item">{{ item.plan }}</td>
+        </ng-container>
+        <ng-container matColumnDef="active">
+          <th mat-header-cell *matHeaderCellDef>Activos</th>
+          <td mat-cell *matCellDef="let item">{{ item.active }}</td>
+        </ng-container>
+        <ng-container matColumnDef="churn">
+          <th mat-header-cell *matHeaderCellDef>Churn</th>
+          <td mat-cell *matCellDef="let item">{{ item.churn }}</td>
+        </ng-container>
+        <ng-container matColumnDef="growth">
+          <th mat-header-cell *matHeaderCellDef>Crecimiento mensual</th>
+          <td mat-cell *matCellDef="let item">{{ item.monthlyGrowth }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="['plan', 'active', 'churn', 'growth']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['plan', 'active', 'churn', 'growth']"></tr>
+      </table>
+    </mat-card>
+
+    <mat-card class="activity">
+      <h2>Actividad reciente</h2>
+      <div class="item" *ngFor="let activity of recentActivity">
+        <mat-icon>notifications</mat-icon>
+        <div>
+          <h3>{{ activity.event }}</h3>
+          <p>{{ activity.description }}</p>
+        </div>
+        <span>{{ activity.time }}</span>
+      </div>
+    </mat-card>
+  </div>
+</section>

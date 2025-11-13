@@ -1,0 +1,114 @@
+<section class="results">
+  <header>
+    <div>
+      <h1>Resultados para tu búsqueda</h1>
+      <p>
+        Filtra por industria, tecnología y nivel de match para encontrar los casos de uso que mejor
+        encajan con tu reto.
+      </p>
+    </div>
+    <button mat-stroked-button color="primary">
+      <mat-icon>bookmark_border</mat-icon>
+      Guardar búsqueda
+    </button>
+  </header>
+
+  <div class="layout">
+    <mat-accordion class="filters">
+      <mat-expansion-panel expanded>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Filtros avanzados</mat-panel-title>
+          <mat-panel-description>
+            Ajusta los criterios para refinar la recomendación
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <form [formGroup]="filters">
+          <mat-form-field appearance="outline">
+            <mat-label>Industria</mat-label>
+            <mat-select formControlName="industry" multiple>
+              <mat-option *ngFor="let industry of industries" [value]="industry">
+                {{ industry }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Tecnologías</mat-label>
+            <mat-select formControlName="technology" multiple>
+              <mat-option *ngFor="let technology of technologies" [value]="technology">
+                {{ technology }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Regiones disponibles</mat-label>
+            <mat-select formControlName="region" multiple>
+              <mat-option *ngFor="let region of regions" [value]="region">
+                {{ region }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <div class="slider">
+            <span>Coincidencia mínima: {{ filters.controls.minMatch.value }}%</span>
+            <mat-slider
+              min="50"
+              max="100"
+              step="1"
+              formControlName="minMatch"
+              discrete
+            ></mat-slider>
+          </div>
+
+          <div class="filter-actions">
+            <button mat-flat-button color="primary" type="button">
+              <mat-icon>tune</mat-icon>
+              Aplicar filtros
+            </button>
+            <button mat-button type="button">Restablecer</button>
+          </div>
+        </form>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <div class="results-list">
+      <mat-card *ngFor="let item of results">
+        <div class="header">
+          <div>
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.provider }} · {{ item.industry }}</p>
+          </div>
+          <div class="match">
+            <span>{{ item.match }}% match</span>
+            <mat-progress-bar [value]="item.match"></mat-progress-bar>
+          </div>
+        </div>
+
+        <p class="description">
+          {{ item.description }}
+        </p>
+
+        <mat-chip-set>
+          <mat-chip *ngFor="let tech of item.technologies" selected>{{ tech }}</mat-chip>
+        </mat-chip-set>
+
+        <mat-divider></mat-divider>
+
+        <div class="kpis">
+          <span *ngFor="let kpi of item.kpis">{{ kpi }}</span>
+        </div>
+
+        <div class="actions">
+          <button mat-button color="primary">
+            <mat-icon>visibility</mat-icon>
+            Ver caso
+          </button>
+          <button mat-stroked-button color="primary">
+            <mat-icon>handshake</mat-icon>
+            Contactar proveedor
+          </button>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,140 @@
+<section class="chatbot">
+  <div class="conversation-pane">
+    <header>
+      <div>
+        <h1>Chatbot de búsqueda</h1>
+        <p>Describe tu necesidad en lenguaje natural y recibe recomendaciones accionables.</p>
+      </div>
+      <button mat-stroked-button color="primary">
+        <mat-icon>download</mat-icon>
+        Exportar conversación
+      </button>
+    </header>
+
+    <mat-card class="conversation-card">
+      <form [formGroup]="searchForm" class="query-form" (ngSubmit)="runSearch()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Describe tu reto</mat-label>
+          <textarea
+            matInput
+            rows="3"
+            placeholder="Ej. Necesito un caso de uso de IA en medicina para hospitales grandes"
+            formControlName="query"
+          ></textarea>
+        </mat-form-field>
+        <div class="composer-actions">
+          <div class="suggestions">
+            <span>Ideas rápidas:</span>
+            <mat-chip-set>
+              <mat-chip *ngFor="let suggestion of suggestions" selectable="false">
+                <button mat-button type="button" (click)="runSearch(suggestion)">
+                  <mat-icon>magic_button</mat-icon>
+                  {{ suggestion }}
+                </button>
+              </mat-chip>
+            </mat-chip-set>
+          </div>
+          <button mat-flat-button color="primary" type="submit">
+            <mat-icon>send</mat-icon>
+            Consultar
+          </button>
+        </div>
+      </form>
+
+      <div class="messages">
+        <div class="message" *ngFor="let message of conversation(); trackBy: trackByTimestamp" [class.user]="message.author === 'user'">
+          <div class="avatar">
+            <mat-icon>{{ message.author === 'user' ? 'person' : 'smart_toy' }}</mat-icon>
+          </div>
+          <div class="bubble">
+            <p>{{ message.content }}</p>
+            <span>{{ message.timestamp }}</span>
+            <div class="recommendations" *ngIf="message.recommendations">
+              <h3>Recomendaciones</h3>
+              <div class="cards">
+                <mat-card *ngFor="let rec of message.recommendations">
+                  <h4>{{ rec.title }}</h4>
+                  <p>{{ rec.provider }}</p>
+                  <span>{{ rec.match }}% match</span>
+                  <button mat-button color="primary">Ver detalle</button>
+                </mat-card>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <section class="filters" *ngIf="filters() as currentFilters">
+        <header>
+          <h3>Filtros detectados</h3>
+          <button mat-button type="button" (click)="clearFilters()">Limpiar filtros</button>
+        </header>
+        <div class="chips">
+          <mat-chip *ngIf="currentFilters.industry" color="primary" selected>
+            <mat-icon>business</mat-icon>
+            Sector: {{ currentFilters.industry }}
+          </mat-chip>
+          <mat-chip *ngIf="currentFilters.employees" color="primary" selected>
+            <mat-icon>group</mat-icon>
+            Tamaño: {{ currentFilters.employees }}
+          </mat-chip>
+          <mat-chip *ngIf="currentFilters.goal" color="primary" selected>
+            <mat-icon>flag</mat-icon>
+            Objetivo: {{ currentFilters.goal }}
+          </mat-chip>
+          <span *ngIf="!currentFilters.industry && !currentFilters.employees && !currentFilters.goal">
+            Aún no se detectan filtros automáticos. Describe un reto para empezar.
+          </span>
+        </div>
+      </section>
+
+      <section class="results">
+        <h3>Casos de uso sugeridos</h3>
+        <p>{{ analysis() }}</p>
+        <div class="cards" *ngIf="results().length; else emptyState">
+          <mat-card *ngFor="let item of results()">
+            <span class="match">{{ item.match }}% match</span>
+            <h4>{{ item.title }}</h4>
+            <p class="provider">{{ item.provider }} · {{ item.industry }}</p>
+            <p class="summary">{{ item.summary }}</p>
+            <mat-chip-set>
+              <mat-chip>{{ item.companySize }}</mat-chip>
+              <mat-chip *ngFor="let kpi of item.kpis">{{ kpi }}</mat-chip>
+            </mat-chip-set>
+            <button mat-stroked-button color="primary" type="button">
+              <mat-icon>visibility</mat-icon>
+              Ver detalle
+            </button>
+          </mat-card>
+        </div>
+        <ng-template #emptyState>
+          <p class="empty">Aún no hay casos filtrados. Describe un reto o selecciona una sugerencia.</p>
+        </ng-template>
+      </section>
+    </mat-card>
+  </div>
+
+  <mat-card class="sidebar">
+    <h2>Casos recientes</h2>
+    <mat-list>
+      <mat-list-item>
+        <mat-icon matListItemIcon>description</mat-icon>
+        <div matListItemTitle>Forecast colaborativo en retail</div>
+        <div matListItemLine>93% match · LogicAI</div>
+      </mat-list-item>
+      <mat-list-item>
+        <mat-icon matListItemIcon>description</mat-icon>
+        <div matListItemTitle>Chatbot experto B2B</div>
+        <div matListItemLine>86% match · GroqFlow</div>
+      </mat-list-item>
+      <mat-list-item>
+        <mat-icon matListItemIcon>description</mat-icon>
+        <div matListItemTitle>Optimización de rutas internacionales</div>
+        <div matListItemLine>82% match · OptFlow</div>
+      </mat-list-item>
+    </mat-list>
+    <button mat-stroked-button color="primary">Ver todos los casos</button>
+  </mat-card>
+</section>

@@ -1,0 +1,107 @@
+<section class="users">
+  <header>
+    <div>
+      <h1>Gestión de usuarios</h1>
+      <p>Administra clientes, proveedores y administradores internos de la plataforma.</p>
+    </div>
+    <button mat-flat-button color="primary">
+      <mat-icon>person_add</mat-icon>
+      Invitar admin
+    </button>
+  </header>
+
+  <div class="grid">
+    <mat-card>
+      <div class="title">
+        <h2>Clientes</h2>
+        <button mat-button color="primary">Ver detalle</button>
+      </div>
+      <table mat-table [dataSource]="clients">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let client">{{ client.name }}</td>
+        </ng-container>
+        <ng-container matColumnDef="company">
+          <th mat-header-cell *matHeaderCellDef>Empresa</th>
+          <td mat-cell *matCellDef="let client">{{ client.company }}</td>
+        </ng-container>
+        <ng-container matColumnDef="contact">
+          <th mat-header-cell *matHeaderCellDef>Contacto</th>
+          <td mat-cell *matCellDef="let client">{{ client.contact }}</td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let client">
+            <mat-slide-toggle [checked]="client.status">Activo</mat-slide-toggle>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="['name', 'company', 'contact', 'status']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['name', 'company', 'contact', 'status']"></tr>
+      </table>
+    </mat-card>
+
+    <mat-card>
+      <div class="title">
+        <h2>Proveedores</h2>
+        <button mat-button color="primary">Aprobar pendientes</button>
+      </div>
+      <table mat-table [dataSource]="providers">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Contacto</th>
+          <td mat-cell *matCellDef="let provider">{{ provider.name }}</td>
+        </ng-container>
+        <ng-container matColumnDef="company">
+          <th mat-header-cell *matHeaderCellDef>Empresa</th>
+          <td mat-cell *matCellDef="let provider">{{ provider.company }}</td>
+        </ng-container>
+        <ng-container matColumnDef="focus">
+          <th mat-header-cell *matHeaderCellDef>Especialización</th>
+          <td mat-cell *matCellDef="let provider">{{ provider.focus }}</td>
+        </ng-container>
+        <ng-container matColumnDef="plan">
+          <th mat-header-cell *matHeaderCellDef>Plan</th>
+          <td mat-cell *matCellDef="let provider">
+            <mat-chip color="primary" selected>{{ provider.plan }}</mat-chip>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let provider">
+            <mat-slide-toggle [checked]="provider.status">Activo</mat-slide-toggle>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="['name', 'company', 'focus', 'plan', 'status']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['name', 'company', 'focus', 'plan', 'status']"></tr>
+      </table>
+    </mat-card>
+
+    <mat-card>
+      <div class="title">
+        <h2>Administradores</h2>
+        <button mat-button color="primary">Historial de acceso</button>
+      </div>
+      <table mat-table [dataSource]="admins">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let admin">{{ admin.name }}</td>
+        </ng-container>
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef>Rol</th>
+          <td mat-cell *matCellDef="let admin">{{ admin.role }}</td>
+        </ng-container>
+        <ng-container matColumnDef="lastLogin">
+          <th mat-header-cell *matHeaderCellDef>Último acceso</th>
+          <td mat-cell *matCellDef="let admin">{{ admin.lastLogin }}</td>
+        </ng-container>
+        <ng-container matColumnDef="active">
+          <th mat-header-cell *matHeaderCellDef>Activo</th>
+          <td mat-cell *matCellDef="let admin">
+            <mat-slide-toggle [checked]="admin.active"></mat-slide-toggle>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="['name', 'role', 'lastLogin', 'active']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['name', 'role', 'lastLogin', 'active']"></tr>
+      </table>
+    </mat-card>
+  </div>
+</section>

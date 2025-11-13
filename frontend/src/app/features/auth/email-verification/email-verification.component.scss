@@ -1,0 +1,76 @@
+.verification-wrapper {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1.5rem;
+  background: radial-gradient(circle at top left, #dbeafe 0%, #ffffff 45%);
+
+  mat-card {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 500px;
+    text-align: center;
+    padding: 3rem;
+    border-radius: 24px;
+    box-shadow: 0 24px 46px rgba(9, 30, 66, 0.12);
+  }
+}
+
+.icon-bubble {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #ffffff;
+  font-size: 2.2rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  color: #0b1f4b;
+}
+
+p {
+  margin: 0;
+  color: #4a5c7a;
+  line-height: 1.6;
+}
+
+.actions {
+  display: grid;
+  gap: 1rem;
+
+  button {
+    padding: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+.meta {
+  font-size: 0.9rem;
+  color: #6b7a99;
+
+  span {
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+
+
+

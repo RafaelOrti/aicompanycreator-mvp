@@ -1,0 +1,191 @@
+.leads {
+  display: grid;
+  gap: 2rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #0b1f4b;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: #4a5c7a;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+}
+
+.filters {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+
+  mat-form-field {
+    margin: 0;
+  }
+}
+
+.columns {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(300px, 0.8fr) 1.2fr;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+mat-card {
+  border-radius: 22px;
+  padding: 1.75rem;
+
+  h2 {
+    margin: 0 0 1.25rem;
+    color: #0b1f4b;
+  }
+}
+
+.leads-list mat-list-item {
+  border-radius: 16px;
+  margin-bottom: 0.75rem;
+  background: #f6f8fc;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateX(4px);
+  }
+
+  &.active {
+    border: 2px solid #1d4ed8;
+    box-shadow: 0 14px 36px rgba(29, 78, 216, 0.12);
+  }
+
+  mat-chip-set {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+  }
+}
+
+.conversation {
+  display: grid;
+  gap: 1.25rem;
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  h2 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    color: #4a5c7a;
+  }
+
+  .status-controls {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+
+    button {
+      font-weight: 600;
+    }
+  }
+}
+
+.messages {
+  display: grid;
+  gap: 1rem;
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 0.5rem;
+}
+
+.bubble {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: #eef2ff;
+  color: #0b1f4b;
+
+  &.outgoing {
+    justify-self: end;
+    background: #1d4ed8;
+    color: #ffffff;
+  }
+
+  mat-icon {
+    align-self: flex-start;
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  span {
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+}
+
+.composer {
+  display: grid;
+  gap: 1rem;
+
+  .full-width {
+    width: 100%;
+  }
+}
+
+.composer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+}
+
+
+
+

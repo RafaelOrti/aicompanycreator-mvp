@@ -1,0 +1,144 @@
+.projects {
+  display: grid;
+  gap: 2rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #0b1f4b;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: #4a5c7a;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(320px, 1.2fr) minmax(280px, 1fr);
+
+  @media (max-width: 1200px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+mat-card {
+  border-radius: 22px;
+  padding: 1.75rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.history .title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  h2 {
+    margin: 0;
+    color: #0b1f4b;
+  }
+}
+
+.table {
+  width: 100%;
+
+  th {
+    color: #4a5c7a;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 1rem 0.5rem;
+    color: #0b1f4b;
+  }
+}
+
+.providers {
+  h2 {
+    margin: 0;
+    color: #0b1f4b;
+  }
+}
+
+.providers mat-list-item {
+  border-radius: 16px;
+  margin-bottom: 0.75rem;
+  background: #f6f8fc;
+
+  .match {
+    font-weight: 700;
+    color: #1d4ed8;
+    margin-right: 0.75rem;
+  }
+
+  mat-chip {
+    margin-right: 0.75rem;
+    font-weight: 600;
+  }
+}
+
+.contacts h2 {
+  margin: 0;
+  color: #0b1f4b;
+}
+
+.contact {
+  display: grid;
+  gap: 0.75rem;
+  border-radius: 18px;
+  background: #f8fafc;
+  padding: 1.25rem;
+
+  h3 {
+    margin: 0;
+    color: #0b1f4b;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+
+  .details {
+    display: grid;
+    gap: 0.35rem;
+    color: #4a5c7a;
+
+    small {
+      color: #607094;
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    button {
+      font-weight: 600;
+    }
+  }
+}
+
+
+
+

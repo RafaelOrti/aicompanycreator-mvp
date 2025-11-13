@@ -1,0 +1,102 @@
+<section class="use-case-detail">
+  <header>
+    <div>
+      <h1>{{ useCase.title }}</h1>
+      <p>{{ useCase.summary }}</p>
+    </div>
+    <div class="header-actions">
+      <span class="match">Match {{ useCase.match }}%</span>
+      <button mat-stroked-button color="primary">
+        <mat-icon>save_alt</mat-icon>
+        Guardar caso
+      </button>
+      <button mat-flat-button color="primary">
+        <mat-icon>handshake</mat-icon>
+        Contactar proveedor
+      </button>
+    </div>
+  </header>
+
+  <mat-tab-group>
+    <mat-tab label="Resumen">
+      <div class="tab-content">
+        <mat-card>
+          <h2>Objetivos principales</h2>
+          <ul>
+            <li *ngFor="let objective of useCase.objectives">
+              <mat-icon>check_circle</mat-icon>
+              <span>{{ objective }}</span>
+            </li>
+          </ul>
+          <mat-divider></mat-divider>
+          <h2>Resultados alcanzados</h2>
+          <mat-chip-set>
+            <mat-chip *ngFor="let kpi of useCase.kpis" selected>{{ kpi }}</mat-chip>
+          </mat-chip-set>
+        </mat-card>
+
+        <mat-card>
+          <h2>Plan de implementación</h2>
+          <div class="timeline">
+            <div class="step" *ngFor="let phase of useCase.timeline">
+              <strong>{{ phase.phase }}</strong>
+              <span>{{ phase.duration }}</span>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Casos de éxito">
+      <div class="tab-content stories">
+        <mat-card *ngFor="let story of successStories">
+          <h2>{{ story.client }}</h2>
+          <p>{{ story.summary }}</p>
+          <blockquote>
+            “{{ story.quote }}”
+          </blockquote>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Equipo y expertise">
+      <div class="tab-content">
+        <mat-card class="team-card">
+          <div class="member" *ngFor="let person of team">
+            <mat-icon>person</mat-icon>
+            <div>
+              <h3>{{ person.name }}</h3>
+              <p>{{ person.role }}</p>
+              <span>{{ person.expertise }}</span>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Stack tecnológico">
+      <div class="tab-content">
+        <mat-card>
+          <h2>Herramientas y plataformas utilizadas</h2>
+          <div class="stack">
+            <span *ngFor="let item of useCase.stack">{{ item }}</span>
+          </div>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Validación y compliance">
+      <div class="tab-content">
+        <mat-card>
+          <h2>Certificaciones y garantías</h2>
+          <mat-list>
+            <mat-list-item *ngFor="let reference of references">
+              <mat-icon matListItemIcon>{{ reference.icon }}</mat-icon>
+              <div matListItemTitle>{{ reference.label }}</div>
+            </mat-list-item>
+          </mat-list>
+        </mat-card>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</section>

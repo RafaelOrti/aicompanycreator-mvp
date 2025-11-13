@@ -1,0 +1,283 @@
+.chatbot {
+  display: grid;
+  gap: 1.5rem;
+
+  @media (min-width: 1100px) {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #0b1f4b;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: #4a5c7a;
+  }
+}
+
+.conversation-card {
+  border-radius: 22px;
+  padding: 1.75rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.query-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.messages {
+  display: grid;
+  gap: 1.25rem;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.message {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: flex-start;
+
+  &.user .bubble {
+    background: #1d4ed8;
+    color: #ffffff;
+  }
+
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #f1f5ff;
+    display: grid;
+    place-items: center;
+
+    mat-icon {
+      color: #1d4ed8;
+    }
+  }
+
+  .bubble {
+    padding: 1.25rem;
+    border-radius: 18px;
+    background: #f6f8fc;
+    display: grid;
+    gap: 0.5rem;
+
+    p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    span {
+      font-size: 0.85rem;
+      color: rgba(11, 31, 75, 0.6);
+    }
+  }
+}
+
+.recommendations {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+
+  h3 {
+    margin: 0;
+    color: inherit;
+  }
+
+  .cards {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    mat-card {
+      padding: 1rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      display: grid;
+      gap: 0.5rem;
+
+      h4 {
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      span {
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.composer {
+  display: grid;
+  gap: 1rem;
+
+  .full-width {
+    width: 100%;
+  }
+}
+
+.composer-actions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.suggestions {
+  display: grid;
+  gap: 0.35rem;
+  color: #4a5c7a;
+
+  mat-chip-set {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.sidebar {
+  border-radius: 22px;
+  padding: 1.75rem;
+  display: grid;
+  gap: 1rem;
+
+  h2 {
+    margin: 0;
+    color: #0b1f4b;
+  }
+
+  button {
+    justify-self: flex-start;
+  }
+}
+
+.filters {
+  display: grid;
+  gap: 0.75rem;
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h3 {
+      margin: 0;
+      color: #0b1f4b;
+    }
+  }
+
+  .chips {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    mat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+  }
+}
+
+.results {
+  display: grid;
+  gap: 1rem;
+
+  h3 {
+    margin: 0;
+    color: #0b1f4b;
+  }
+
+  p {
+    margin: 0;
+    color: #4a5c7a;
+  }
+
+  .cards {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  mat-card {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: #f8fafc;
+
+    .match {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(29, 78, 216, 0.16);
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    h4 {
+      margin: 1rem 0 0;
+      color: #0b1f4b;
+    }
+
+    .provider {
+      color: #1d4ed8;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .summary {
+      margin: 0;
+      color: #4a5c7a;
+      line-height: 1.5;
+    }
+
+    mat-chip-set {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+
+      mat-chip {
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  .empty {
+    font-style: italic;
+    color: #6b7280;
+  }
+}
+
+

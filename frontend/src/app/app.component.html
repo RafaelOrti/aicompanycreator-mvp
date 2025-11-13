@@ -1,0 +1,62 @@
+@if (isAuthenticated()) {
+  <mat-toolbar color="primary" class="top-bar" mode="fixed">
+    <a class="brand" routerLink="/">
+      <mat-icon>hub</mat-icon>
+      <span>AI Company Creator</span>
+    </a>
+    <nav class="nav-links">
+      <a
+        mat-button
+        routerLink="/"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Inicio
+      </a>
+      @for (role of roleNavigation(); track role.role) {
+        <div class="role-group">
+          <div class="role-header">
+            <mat-icon>{{ role.icon }}</mat-icon>
+            <span>{{ role.label }}</span>
+          </div>
+          <div class="role-links">
+            @for (item of role.items; track item.route) {
+              <a mat-button [routerLink]="item.route" routerLinkActive="active-link">
+                {{ item.label }}
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </nav>
+    <div class="toolbar-actions">
+      <button mat-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+        <span>{{ currentUser()?.name }}</span>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item disabled>
+          <mat-icon>email</mat-icon>
+          <span>{{ currentUser()?.email }}</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()" routerLink="/">
+          <mat-icon>logout</mat-icon>
+          <span>Cerrar sesión</span>
+        </button>
+      </mat-menu>
+    </div>
+  </mat-toolbar>
+}
+
+<div class="app-background" [class.full-screen]="!isAuthenticated()">
+  <div class="gradient"></div>
+  <main class="app-shell">
+    <router-outlet />
+  </main>
+  @if (isAuthenticated()) {
+    <footer>
+      <span>© {{ currentYear }} AI Company Creator.</span>
+    </footer>
+  }
+</div>
